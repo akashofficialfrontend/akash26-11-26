@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gutster Tools | Work Harder. Save Time. Official Demolition Tools</title>
+  <meta name="description" content="Gutster Tools manufactures patented demolition bars, deck wreckers, staple/nail pullers, and jobsite surface protection designed to save time and eliminate back strain.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #F37021;
+      --primary-hover: #D95D12;
+      --primary-light: #FFF3EB;
+      --dark: #111111;
+      --dark-surface: #1C1C1C;
+      --dark-card: #262626;
+      --dark-border: #3A3A3A;
+      --text-dark: #18181B;
+      --text-muted: #6B7280;
+      --text-light: #E5E7EB;
+      --light-bg: #F8F9FA;
+      --border: #E5E7EB;
+      --white: #FFFFFF;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 20px -3px rgba(0,0,0,0.12), 0 4px 6px -2px rgba(0,0,0,0.05);
+      --container: 1260px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-align: center;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(243, 112, 33, 0.35);
+    }
+    .btn-outline-white {
+      background-color: rgba(255,255,255,0.08);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.4);
+    }
+    .btn-outline-white:hover {
+      background-color: rgba(255,255,255,0.2);
+      border-color: var(--white);
+    }
+    .btn-outline-orange {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline-orange:hover {
+      background-color: var(--primary-light);
+    }
+    .btn-dark {
+      background-color: var(--dark);
+      color: var(--white);
+    }
+    .btn-dark:hover {
+      background-color: #000;
+    }
+    .btn-sm {
+      padding: 8px 18px;
+      font-size: 13px;
+    }
+    .btn-lg {
+      padding: 16px 32px;
+      font-size: 17px;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background-color: #0B0B0B;
+      color: #9CA3AF;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 0;
+      border-bottom: 1px solid #222;
+    }
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .top-bar-badge {
+      background: rgba(243, 112, 33, 0.2);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .top-bar-links {
+      display: flex;
+      gap: 24px;
+    }
+    .top-bar-links a {
+      color: #D1D5DB;
+      transition: color 0.15s;
+    }
+    .top-bar-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Main Navigation Header (Checklist Item 18) */
+    .main-header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 85px;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .site-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Multi-Tier Dropdown Navigation Menu */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      margin-right: 48px; /* Extra breathing space so menu does not stick to logo */
+    }
+    .site-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 20px; /* Refined spacing */
+      align-items: center;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-item > a {
+      font-size: 13.5px; /* Smaller sleek font size */
+      font-weight: 600;
+      letter-spacing: 0.15px;
+      color: #27272A;
+      padding: 28px 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s ease;
+    }
+    .nav-item:hover > a {
+      color: var(--primary);
+    }
+    .nav-item .dropdown-arrow {
+      font-size: 10px;
+      color: #9CA3AF;
+      transition: transform 0.2s ease;
+    }
+    .nav-item:hover .dropdown-arrow {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    /* Dropdown Menus */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      min-width: 270px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      padding: 12px 0;
+      list-style: none;
+      display: none;
+      z-index: 500;
+    }
+    .nav-item:hover .dropdown-menu {
+      display: block;
+      animation: fadeIn 0.18s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dropdown-menu li a {
+      padding: 9px 20px;
+      display: flex;
+      flex-direction: column;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #374151;
+      transition: all 0.15s;
+    }
+    .dropdown-menu li a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding-left: 24px;
+    }
+    .dropdown-menu li a .item-sub {
+      font-size: 11px;
+      color: #9CA3AF;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+    .dropdown-divider {
+      height: 1px;
+      background: #F3F4F6;
+      margin: 6px 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #111;
+    }
+
+    /* 1. Hero Section (Checklist Item 1: Rewrite Homepage Hero) */
+    .hero-section {
+      background: linear-gradient(135deg, #161616 0%, #0D0D0D 100%);
+      color: var(--white);
+      padding: 70px 0 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid #262626;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .hero-badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(243, 112, 33, 0.15);
+      border: 1px solid rgba(243, 112, 33, 0.4);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+    .hero-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.06;
+      margin-bottom: 22px;
+      letter-spacing: -1px;
+    }
+    .hero-title .highlight {
+      color: var(--primary);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #D1D5DB;
+      margin-bottom: 36px;
+      max-width: 580px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+    .hero-proof-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: #9CA3AF;
+      border-top: 1px solid #262626;
+      padding-top: 20px;
+    }
+    .hero-proof-bullets span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-proof-bullets span strong {
+      color: var(--white);
+    }
+
+    /* Hero Product Visual Display */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-action-container {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.85);
+      border: 2px solid #333;
+      background: #1A1A1A;
+    }
+    .hero-action-photo {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .hero-action-container:hover .hero-action-photo {
+      transform: scale(1.03);
+    }
+    .hero-photo-tag-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(14, 14, 14, 0.95) 45%);
+      padding: 30px 22px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .hero-photo-tag-bar span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-photo-tag-bar span::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+    .hero-photo-link {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+    .hero-photo-link:hover {
+      transform: translateX(4px);
+    }
+
+    /* Value Props Strip (Checklist Item 1: 10-Second Test) */
+    .value-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 34px 0;
+    }
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .value-icon {
+      width: 56px;
+      height: 56px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 26px;
+    }
+    .value-item h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .value-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Section Components */
+    .section {
+      padding: 85px 0;
+    }
+    .section-light {
+      background-color: var(--light-bg);
+    }
+    .section-dark {
+      background-color: var(--dark);
+      color: var(--white);
+    }
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 55px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+    .section-dark .section-title {
+      color: var(--white);
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .section-dark .section-desc {
+      color: #A3A3A3;
+    }
+
+    /* 2. "What Are You Trying to Do?" Section (3 Columns x 2 Rows Matching Reference) */
+    .what-doing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .task-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .task-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+      border-color: var(--primary);
+    }
+    .task-card-img-box {
+      width: 100%;
+      height: 180px;
+      background: #F3F4F6;
+      overflow: hidden;
+      position: relative;
+    }
+    .task-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .task-card:hover .task-card-img {
+      transform: scale(1.05);
+    }
+    .task-card-body {
+      padding: 20px 22px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .task-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .task-card-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-dark);
+      transition: color 0.15s ease;
+    }
+    .task-card:hover .task-card-title {
+      color: var(--primary);
+    }
+    .task-card-arrow {
+      font-size: 18px;
+      font-weight: 700;
+      color: #9CA3AF;
+      transition: all 0.2s ease;
+    }
+    .task-card:hover .task-card-arrow {
+      color: var(--primary);
+      transform: translateX(4px);
+    }
+    .task-card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 3. Interactive "Find the Right Gutster Tool" Selector (Checklist Item 9) */
+    .finder-container {
+      background: linear-gradient(135deg, #1C1C1C 0%, #111111 100%);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 45px;
+      color: var(--white);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .finder-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .finder-header h3 {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .finder-header p {
+      color: #A3A3A3;
+      font-size: 16px;
+    }
+    .finder-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    .step-box {
+      background: #242424;
+      border: 1px solid #3E3E3E;
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .step-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .step-box h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill-opt {
+      background: #181818;
+      border: 1px solid #444;
+      color: #D4D4D4;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill-opt:hover {
+      border-color: var(--primary);
+      color: var(--white);
+    }
+    .pill-opt.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+    .finder-result {
+      background: #202020;
+      border: 1px solid #444;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 240px 1fr auto;
+      gap: 30px;
+      align-items: center;
+    }
+    .result-img-box {
+      background: #141414;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 160px;
+    }
+    .result-img-box img {
+      max-height: 140px;
+      object-fit: contain;
+    }
+    .result-info h4 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .result-badge {
+      display: inline-block;
+      background: rgba(243, 112, 33, 0.2);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .result-why {
+      font-size: 14.5px;
+      color: #A3A3A3;
+      line-height: 1.55;
+    }
+    .result-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 4. Featured Products (Checklist Items 4 & 5: Benefit-First Copy, "Best for", and Application Icons) */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .prod-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: #D1D5DB;
+    }
+    .prod-img-box {
+      height: 240px;
+      padding: 24px;
+      background: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #F0F0F0;
+      position: relative;
+    }
+    .prod-img-box img {
+      max-height: 190px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .prod-card:hover .prod-img-box img {
+      transform: scale(1.06);
+    }
+    .prod-body {
+      padding: 22px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-cat {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .prod-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .prod-benefit {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+    .prod-best-for {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .prod-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid #F3F4F6;
+      border-bottom: 1px solid #F3F4F6;
+      margin-bottom: 18px;
+    }
+    .app-tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: #F3F4F6;
+      color: #4B5563;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .prod-footer {
+      display: flex;
+      gap: 10px;
+    }
+    .prod-footer .btn {
+      flex: 1;
+    }
+
+    /* 5. "Gutster vs. The Traditional Method" (Checklist Item 12) */
+    .vs-container {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .vs-col {
+      padding: 45px;
+    }
+    .vs-col-old {
+      background-color: #FAFAFA;
+      border-right: 1px solid var(--border);
+    }
+    .vs-col-gutster {
+      background-color: #FFFDFB;
+    }
+    .vs-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    .vs-badge-old {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+    .vs-badge-gutster {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .vs-col h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+    .vs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vs-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .vs-list-old li svg {
+      color: #EF4444;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .vs-list-gutster li svg {
+      color: #10B981;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* 6. Demo Bar Comparison Chart (Checklist Item 6: Compare 60", 48", 48" Wall, 30") */
+    .table-responsive {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+    .custom-table th {
+      background: #161616;
+      color: var(--white);
+      padding: 16px 20px;
+      font-weight: 700;
+      border-bottom: 1px solid #333;
+    }
+    .custom-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      color: #374151;
+      vertical-align: middle;
+    }
+    .custom-table tr:nth-child(even) td {
+      background-color: #F9FAFB;
+    }
+    .custom-table tr:hover td {
+      background-color: var(--primary-light);
+    }
+    .custom-table .highlight-col {
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .table-prod-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: #FFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    /* 7. Floor & Surface Protection Comparison (Checklist Item 7: "Which Floor Protection Should I Use?") */
+    .surface-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .surface-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .surface-card h4 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+    .surface-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: #E5E7EB;
+      color: #374151;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .surface-img {
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      align-self: center;
+    }
+    .surface-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      border-top: 1px solid #F3F4F6;
+      padding-top: 14px;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .surface-specs li {
+      display: flex;
+      justify-content: space-between;
+    }
+    .surface-specs span.label {
+      color: var(--text-muted);
+    }
+    .surface-specs span.val {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* 8. "See It in Action" Demo Videos (Checklist Items 10 & 11) */
+    .video-showcase-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+    .main-video-player {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-viewport {
+      position: relative;
+      background: #000;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .video-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .play-btn-circle {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(243, 112, 33, 0.6);
+      transition: transform 0.2s ease;
+    }
+    .play-btn-circle:hover {
+      transform: scale(1.1);
+    }
+    .play-btn-circle svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--white);
+      margin-left: 4px;
+    }
+    .video-caption-bar {
+      padding: 20px;
+      background: #1E1E1E;
+    }
+    .video-caption-bar h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .video-caption-bar p {
+      font-size: 14px;
+      color: #9CA3AF;
+    }
+    .video-playlist {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .video-playlist h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--white);
+      border-bottom: 1px solid #333;
+      padding-bottom: 12px;
+    }
+    .playlist-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: #1F1F1F;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .playlist-item:hover, .playlist-item.active {
+      background: #333;
+      border-left: 3px solid var(--primary);
+    }
+    .playlist-thumb {
+      width: 90px;
+      height: 60px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #000;
+    }
+    .playlist-info h5 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .playlist-info p {
+      font-size: 11px;
+      color: #9CA3AF;
+    }
+
+    /* 9. Proof of Scale & Credibility (Checklist Item 17) */
+    .proof-banner {
+      background: #0B0B0B;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      padding: 55px 0;
+      color: var(--white);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+    .proof-stat {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .proof-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .proof-desc {
+      font-size: 13px;
+      color: #9CA3AF;
+    }
+
+    /* Testimonials Grid */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .testi-stars {
+      color: #F59E0B;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .testi-quote {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #374151;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testi-author {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .testi-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .testi-tool-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* 10. Dealer / Retailer Section (Checklist Items 14 & 15) */
+    .dealer-section {
+      background: linear-gradient(rgba(17, 17, 17, 0.94), rgba(17, 17, 17, 0.94)), url('assets/hp_contractor.png') center/cover no-repeat;
+      color: var(--white);
+      padding: 95px 0;
+    }
+    .dealer-box {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .dealer-box h2 {
+      font-size: 44px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+    .dealer-box p {
+      font-size: 18px;
+      color: #D1D5DB;
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+    .dealer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* 11. "Where Can I Buy This?" (Checklist Item 16) */
+    .buy-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .buy-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 38px 26px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .buy-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+    .buy-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+    .buy-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .buy-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* 12. Category FAQ Accordion (Checklist Item 20) */
+    .faq-wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-question:hover {
+      background: #FAFAFA;
+    }
+    .faq-icon {
+      font-size: 20px;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: #4B5563;
+      line-height: 1.6;
+      display: none;
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0E0E0E;
+      color: #9CA3AF;
+      padding: 70px 0 0;
+      border-top: 1px solid #222;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.3fr 1fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid #222;
+    }
+    .footer-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 18px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      max-width: 330px;
+      color: #9CA3AF;
+    }
+    .footer-contact-block {
+      margin: 16px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .footer-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #D1D5DB;
+    }
+    .footer-contact-row svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .footer-contact-row a {
+      color: #D1D5DB;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .footer-contact-row a:hover {
+      color: var(--primary);
+    }
+    .footer-social-wrapper {
+      margin-top: 18px;
+    }
+    .footer-social-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #E5E7EB;
+      margin-bottom: 10px;
+    }
+    .footer-social-links {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #1C1C1E;
+      color: #D1D5DB;
+      border: 1px solid #2C2C2E;
+      transition: all 0.25s ease;
+    }
+    .social-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    .footer-address-box {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #D1D5DB;
+      margin-bottom: 18px;
+    }
+    .footer-warehouses-box {
+      margin-top: 18px;
+    }
+    .footer-warehouses-box h4 {
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .warehouse-pills {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #9CA3AF;
+      padding: 0;
+      margin: 0;
+    }
+    .warehouse-pills li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .warehouse-pills li::before {
+      content: '•';
+      color: var(--primary);
+      font-size: 16px;
+      line-height: 1;
+    }
+    .warehouse-pills span.wh-city {
+      color: #E5E7EB;
+      font-weight: 600;
+    }
+    .warehouse-pills span.wh-region {
+      color: #9CA3AF;
+      font-size: 12px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links a {
+      color: #9CA3AF;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(3px);
+    }
+    .btn-footer-cta {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 18px;
+      background: var(--primary);
+      color: #FFFFFF !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-footer-cta:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .footer-bottom-bar {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 0;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .footer-bottom-bar a {
+      color: var(--white);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.2s ease;
+    }
+    .footer-bottom-bar a:hover {
+      opacity: 0.85;
+    }
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    /* Video Modal */
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .video-modal.active {
+      display: flex;
+    }
+    .video-modal-content {
+      background: #111;
+      border-radius: var(--radius-md);
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #333;
+    }
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #222;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .modal-iframe-box {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+    .modal-iframe-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .what-doing-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .video-showcase-grid { grid-template-columns: 1fr; }
+      .surface-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .finder-steps-grid { grid-template-columns: 1fr; }
+      .finder-result { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .top-bar-inner { flex-direction: column; gap: 6px; text-align: center; }
+      .nav-menu { display: none; }
+      .mobile-menu-btn { display: block; }
+      .hero-title { font-size: 38px; }
+      .hero-action-photo { height: 320px; }
+      .value-grid { grid-template-columns: 1fr; }
+      .what-doing-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .vs-grid { grid-template-columns: 1fr; }
+      .vs-col-old { border-right: none; border-bottom: 1px solid var(--border); }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .buy-options-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-bar-badge">Patented US Technology</span>
+        <span>Demolition Bars &bull; Deck Wreckers &bull; Jobsite Surface Protection</span>
+      </div>
+      <div class="top-bar-links">
+        <a href="#where-to-buy">Store Locator</a>
+        <a href="#dealers">Become a Dealer</a>
+        <a href="tel:18004887837">1-800-GUTSTER</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header (Checklist Item 18: Simplified Navigation + Live Site Structure) -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <!-- Original Gutster Logo from current site -->
+      <a href="#" class="logo-container">
+        <img src="assets/gutster_logo_original.png" alt="Gutster Tools" class="site-logo">
+      </a>
+
+      <!-- Simplified Multi-Tier Navigation Menu -->
+      <nav>
+        <ul class="nav-menu">
+          <!-- 1. Demolition Bars -->
+          <li class="nav-item">
+            <a href="#demolition-bars">Demolition <span class="dropdown-arrow">&#9662;</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="Gutster_Product_Detail_Page_Layout.png" target="_blank">60″ Flooring Demo Bar <span class="item-sub">Max upright leverage for subfloors</span></a></li>
+              <li><a href="#comparison-bars">48″ Versatile Demo Bar <span class="item-sub">All-around prying &amp; demolition</span></a></li>
+              <li><a href="#comparison-bars">48″ Wall &amp; Ceiling Demo Bar <span class="item-sub">Optimized for overhead tear-out</span></a></li>
+              <li><a href="#comparison-bars">30″ Tight Space Demo Bar <span class="item-sub">Hallways, bathrooms &amp; closets</span></a></li>
+              <li class="dropdown-divider"></li>
+              <li><a href="#featured-products">Duckbill Deck Wrecker <span class="item-sub">Fast plank removal without joist damage</span></a></li>
+              <li><a href="#featured-products">Ripper 18″ Indexing Bar <span class="item-sub">Multi-angle adjustable pry head</span></a></li>
+              <li><a href="#featured-products">Longhorn 48″ Indexing Bar <span class="item-sub">Heavy commercial leverage</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 2. Staple & Nail Removal -->
+          <li class="nav-item">
+            <a href="#staple-nail">Staple &amp; Nail Removal <span class="dropdown-arrow">&#9662;</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="#featured-products">15″ T-Rex Ripper <span class="item-sub">Dual-fulcrum ring-shank nail extractor</span></a></li>
+              <li><a href="#featured-products">21″ T-Rex Ripper <span class="item-sub">Heavy framing nail &amp; spike puller</span></a></li>
+              <li><a href="#featured-products">Stand-Up Staple Popper <span class="item-sub">Clear subfloor staples while standing</span></a></li>
+              <li><a href="#featured-products">Mini Staple Remover <span class="item-sub">Handheld detail staple extractor</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 3. Surface Protection -->
+          <li class="nav-item">
+            <a href="#surface-protection">Surface Protection <span class="dropdown-arrow">&#9662;</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="#surface-protection">BreatheTect Vapor Film <span class="item-sub">For curing hardwood &amp; tile</span></a></li>
+              <li><a href="#surface-protection">BreatheTect Ultra <span class="item-sub">Heavy-duty breathable film</span></a></li>
+              <li><a href="#surface-protection">Bengal Board <span class="item-sub">Heavy equipment &amp; boot protection paper</span></a></li>
+              <li><a href="#surface-protection">VersaTect Interior Film <span class="item-sub">Multi-surface clean release protection</span></a></li>
+              <li><a href="#surface-protection">CarpetTect Film <span class="item-sub">Commercial carpet adhesive protection</span></a></li>
+              <li><a href="#surface-protection">ConcreteTect <span class="item-sub">Green &amp; cured concrete vapor release</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 4. Tool Finder -->
+          <li class="nav-item">
+            <a href="#tool-finder" style="color: var(--primary);">Tool Finder <span style="font-size: 10px; background: var(--primary-light); color: var(--primary); padding: 2px 6px; border-radius: 10px; font-weight: 800;">WIZARD</span></a>
+          </li>
+
+          <!-- 5. Resources & Proof -->
+          <li class="nav-item">
+            <a href="#videos">Resources <span class="dropdown-arrow">&#9662;</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="#videos">Demonstration Video Library <span class="item-sub">15-45 sec jobsite tear-out clips</span></a></li>
+              <li><a href="#gutster-vs-traditional">Gutster vs. Traditional Method <span class="item-sub">Direct performance comparisons</span></a></li>
+              <li><a href="#dealers">Download Product Sell Sheets <span class="item-sub">Printable contractor PDF sheets</span></a></li>
+              <li><a href="#faqs">Frequently Asked Questions <span class="item-sub">Specs, materials &amp; warranties</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 6. Where to Buy -->
+          <li class="nav-item">
+            <a href="#where-to-buy">Where to Buy</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#where-to-buy" class="btn btn-primary btn-sm">Find a Retailer &rsaquo;</a>
+        <button class="mobile-menu-btn" onclick="alert('Menu: Demolition | Staple & Nail Removal | Surface Protection | Tool Finder | Resources | Where to Buy')">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Banner (Checklist Item 1: Rewrite Homepage Hero with Original Images) -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-tag">
+          <span>&starf;</span> Patented Demolition Technology
+        </div>
+        <h1 class="hero-title">
+          GUTSTER TOOLS.
+          <span class="highlight">WORK HARDER. SAVE TIME.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Professional-grade demolition and surface protection tools engineered to eliminate back strain and cut jobsite tear-out time in half with patented fulcrum wheels.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#tool-finder" class="btn btn-primary btn-lg">Find the Right Tool &rsaquo;</a>
+          <a href="#featured-products" class="btn btn-outline-white btn-lg">Shop Products</a>
+          <a href="#where-to-buy" class="btn btn-outline-white btn-lg">Where to Buy</a>
+        </div>
+        <div class="hero-proof-bullets">
+          <span>&check; <strong>1,000+ Retail Stores</strong></span>
+          <span>&check; <strong>8 US Patents Granted</strong></span>
+          <span>&check; <strong>Contractor Tested Since 2015</strong></span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-action-container">
+          <!-- Real High-Impact Jobsite Photo from Live Site Matching Reference -->
+          <img src="assets/hero_banner_action.jpg" alt="Contractor using 60-inch Gutster Flooring Demo Bar on Jobsite" class="hero-action-photo">
+          <div class="hero-photo-tag-bar">
+            <span>60″ Gutster Flooring Demo Bar</span>
+            <a href="Gutster_Product_Detail_Page_Layout.png" target="_blank" class="hero-photo-link">View Tool Specs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Props Strip (Checklist Item 1: 10-Second Test) -->
+  <section class="value-strip">
+    <div class="container value-grid">
+      <div class="value-item">
+        <div class="value-icon">&#9201;</div>
+        <div>
+          <h3>Up to 5x Faster Demolition</h3>
+          <p>Continuous rolling leverage strips hardwood and subfloors board-after-board without pausing.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#128737;</div>
+        <div>
+          <h3>Safer Ergonomics</h3>
+          <p>Work 100% upright. Eliminates back bending, smashed knuckles, and knee strain on demolition jobs.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#128077;</div>
+        <div>
+          <h3>Maximum Leverage</h3>
+          <p>Patented pivot wheels provide effortless fulcrum prying power with built-in dual nail pullers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. "What are you trying to do?" Section (3 Columns x 2 Rows Matching Reference Image) -->
+  <section class="section section-light" id="what-doing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Start With Your Task</span>
+        <h2 class="section-title">What are you trying to do?</h2>
+        <p class="section-desc">Choose a task to see which Gutster tools get it done fastest and with the least effort.</p>
+      </div>
+
+      <div class="what-doing-grid">
+        <!-- Card 1: Remove Flooring -->
+        <a href="#featured-products" class="task-card">
+          <div class="task-card-img-box">
+            <img src="assets/card_flooring.jpg" alt="Remove Flooring with Gutster Demo Bar" class="task-card-img">
+          </div>
+          <div class="task-card-body">
+            <div class="task-card-header">
+              <h3 class="task-card-title">Remove Flooring</h3>
+              <span class="task-card-arrow">&rarr;</span>
+            </div>
+            <p class="task-card-desc">Lift hardwood, tile, and glued subfloor with upright rolling leverage.</p>
+          </div>
+        </a>
+
+        <!-- Card 2: Remove Decking -->
+        <a href="#featured-products" class="task-card">
+          <div class="task-card-img-box">
+            <img src="assets/card_decking.jpg" alt="Remove Decking with Duckbill Deck Wrecker" class="task-card-img">
+          </div>
+          <div class="task-card-body">
+            <div class="task-card-header">
+              <h3 class="task-card-title">Remove Decking</h3>
+              <span class="task-card-arrow">&rarr;</span>
+            </div>
+            <p class="task-card-desc">Strip wood &amp; composite deck planks in seconds with zero joist damage.</p>
+          </div>
+        </a>
+
+        <!-- Card 3: Remove Drywall & Ceilings -->
+        <a href="#comparison-bars" class="task-card">
+          <div class="task-card-img-box">
+            <img src="assets/card_drywall.jpg" alt="Remove Drywall & Ceilings with Gutster Wall Bar" class="task-card-img">
+          </div>
+          <div class="task-card-body">
+            <div class="task-card-header">
+              <h3 class="task-card-title">Remove Drywall &amp; Ceilings</h3>
+              <span class="task-card-arrow">&rarr;</span>
+            </div>
+            <p class="task-card-desc">Tear down wallboard, lathe and plaster, and ceilings from the floor.</p>
+          </div>
+        </a>
+
+        <!-- Card 4: Remove Staples & Nails -->
+        <a href="#featured-products" class="task-card">
+          <div class="task-card-img-box">
+            <img src="assets/card_staples.jpg" alt="Remove Staples and Nails with T-Rex Ripper" class="task-card-img">
+          </div>
+          <div class="task-card-body">
+            <div class="task-card-header">
+              <h3 class="task-card-title">Remove Staples &amp; Nails</h3>
+              <span class="task-card-arrow">&rarr;</span>
+            </div>
+            <p class="task-card-desc">Dig out buried ring-shank nails and stubborn floor staples cleanly.</p>
+          </div>
+        </a>
+
+        <!-- Card 5: Protect Floors -->
+        <a href="#surface-protection" class="task-card">
+          <div class="task-card-img-box">
+            <img src="assets/card_protect_floors.jpg" alt="Protect Floors with BreatheTect" class="task-card-img">
+          </div>
+          <div class="task-card-body">
+            <div class="task-card-header">
+              <h3 class="task-card-title">Protect Floors</h3>
+              <span class="task-card-arrow">&rarr;</span>
+            </div>
+            <p class="task-card-desc">Vapor-permeable curing protection for newly finished wood &amp; tile.</p>
+          </div>
+        </a>
+
+        <!-- Card 6: Protect Concrete -->
+        <a href="#surface-protection" class="task-card">
+          <div class="task-card-img-box">
+            <img src="assets/card_protect_concrete.jpg" alt="Protect Concrete with Bengal Board" class="task-card-img">
+          </div>
+          <div class="task-card-body">
+            <div class="task-card-header">
+              <h3 class="task-card-title">Protect Concrete</h3>
+              <span class="task-card-arrow">&rarr;</span>
+            </div>
+            <p class="task-card-desc">Heavy-duty spill barrier for cured concrete, stone, and commercial jobsites.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive "Find the Right Gutster Tool" Selector (Checklist Item 9) -->
+  <section class="section" id="tool-finder" style="background-color: #111111;">
+    <div class="container">
+      <div class="finder-container">
+        <div class="finder-header">
+          <span class="section-tag">Interactive Tool Selector</span>
+          <h3>Find the Right Gutster Tool For Your Project</h3>
+          <p>Answer 2 quick questions to get the exact tool, jobsite benefit, and demo video.</p>
+        </div>
+
+        <div class="finder-steps-grid">
+          <!-- Step 1 -->
+          <div class="step-box">
+            <span class="step-label">Step 1</span>
+            <h4>What are you removing or protecting?</h4>
+            <div class="pill-group" id="step1-pills">
+              <button class="pill-opt active" data-val="flooring" onclick="selectStep1(this, 'flooring')">Hardwood &amp; Subfloor</button>
+              <button class="pill-opt" data-val="deck" onclick="selectStep1(this, 'deck')">Outdoor Deck Planks</button>
+              <button class="pill-opt" data-val="staples" onclick="selectStep1(this, 'staples')">Staples &amp; Embedded Nails</button>
+              <button class="pill-opt" data-val="wall" onclick="selectStep1(this, 'wall')">Drywall &amp; Ceilings</button>
+              <button class="pill-opt" data-val="protect" onclick="selectStep1(this, 'protect')">Curing Floor Protection</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-box">
+            <span class="step-label">Step 2</span>
+            <h4>Where are you working?</h4>
+            <div class="pill-group" id="step2-pills">
+              <button class="pill-opt active" data-val="large" onclick="selectStep2(this, 'large')">Open Floor Area</button>
+              <button class="pill-opt" data-val="tight" onclick="selectStep2(this, 'tight')">Tight Room / Hallway</button>
+              <button class="pill-opt" data-val="exterior" onclick="selectStep2(this, 'exterior')">Exterior Joists</button>
+              <button class="pill-opt" data-val="overhead" onclick="selectStep2(this, 'overhead')">Wall / Ceiling Overhead</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Recommendation Card -->
+        <div class="finder-result" id="finder-result-box">
+          <div class="result-img-box">
+            <img id="result-img" src="assets/60_demo_bar_live.png" alt="Recommended Tool">
+          </div>
+          <div class="result-info">
+            <span class="result-badge" id="result-badge">Top Recommendation</span>
+            <h4 id="result-title">60" Gutster Flooring Demo Bar</h4>
+            <p class="result-why" id="result-desc">
+              Engineered with a 60-inch heavy-duty steel handle and patented pivot wheels. Lets you stand fully upright while generating massive mechanical leverage to pry up hardwood, underlayment, and subfloors with zero back fatigue.
+            </p>
+          </div>
+          <div class="result-ctas">
+            <a href="Gutster_Product_Detail_Page_Layout.png" target="_blank" class="btn btn-primary" id="result-link">View Product Specs &rsaquo;</a>
+            <button class="btn btn-outline-white btn-sm" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">Watch Demo Video &#9654;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Featured Products (Checklist Items 4 & 5: Live Site Products & Benefit-First Copy) -->
+  <section class="section" id="featured-products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Engineered For Demolition</span>
+        <h2 class="section-title">Featured Gutster Tools</h2>
+        <p class="section-desc">Every Gutster tool is built to save labor, prevent worker injuries, and endure the harshest commercial jobsite conditions.</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- 1: 60" Demo Bar -->
+        <div class="prod-card">
+          <div class="prod-img-box">
+            <img src="assets/60_demo_bar_live.png" alt="60-inch Gutster Flooring Demo Bar">
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">Flooring Demolition</span>
+            <h3 class="prod-title">60" Gutster Flooring Demo Bar</h3>
+            <p class="prod-benefit">Tear out floors 5x faster from a comfortable upright stance.</p>
+            <p class="prod-best-for"><strong>Best for:</strong> Hardwood flooring, ceramic tile, glued subfloors, and commercial tear-outs.</p>
+            <div class="prod-icons-row">
+              <span class="app-tag">&check; Upright Posture</span>
+              <span class="app-tag">&check; Pivot Wheels</span>
+              <span class="app-tag">&check; Dual Nail Pullers</span>
+            </div>
+            <div class="prod-footer">
+              <a href="Gutster_Product_Detail_Page_Layout.png" target="_blank" class="btn btn-outline-orange btn-sm">Learn More</a>
+              <a href="#where-to-buy" class="btn btn-primary btn-sm">Where to Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Duckbill Deck Wrecker -->
+        <div class="prod-card">
+          <div class="prod-img-box">
+            <img src="assets/duckbill_live.jpg" alt="Duckbill Deck Wrecker">
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">Deck Demolition</span>
+            <h3 class="prod-title">Duckbill Deck Wrecker</h3>
+            <p class="prod-benefit">Strip entire deck boards in seconds without damaging underlying joists.</p>
+            <p class="prod-best-for"><strong>Best for:</strong> Wood and composite deck board removal, boardwalks, and exterior remodel.</p>
+            <div class="prod-icons-row">
+              <span class="app-tag">&check; Dual Straddle Head</span>
+              <span class="app-tag">&check; Protects Joists</span>
+              <span class="app-tag">&check; Heavy-Duty Steel</span>
+            </div>
+            <div class="prod-footer">
+              <a href="#duckbill" class="btn btn-outline-orange btn-sm">Learn More</a>
+              <a href="#where-to-buy" class="btn btn-primary btn-sm">Where to Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: T-Rex Ripper -->
+        <div class="prod-card">
+          <div class="prod-img-box">
+            <img src="assets/trex_15_live.jpg" alt="15-inch T-Rex Ripper">
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">Staple &amp; Nail Removal</span>
+            <h3 class="prod-title">15" T-Rex Ripper Extractor</h3>
+            <p class="prod-benefit">Dig out buried ring-shank nails and staples in one smooth stroke.</p>
+            <p class="prod-best-for"><strong>Best for:</strong> Subfloor nail cleanup, carpet staples, framing repairs, and trim prying.</p>
+            <div class="prod-icons-row">
+              <span class="app-tag">&check; Serrated Jaws</span>
+              <span class="app-tag">&check; Dual Fulcrum</span>
+              <span class="app-tag">&check; Forged Alloy</span>
+            </div>
+            <div class="prod-footer">
+              <a href="#trex" class="btn btn-outline-orange btn-sm">Learn More</a>
+              <a href="#where-to-buy" class="btn btn-primary btn-sm">Where to Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: BreatheTect Surface Film -->
+        <div class="prod-card">
+          <div class="prod-img-box">
+            <img src="assets/breathetect_live.jpg" alt="BreatheTect Surface Protection Film">
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">Surface Protection</span>
+            <h3 class="prod-title">BreatheTect Vapor Film</h3>
+            <p class="prod-benefit">Shield floors from spills while allowing freshly finished surfaces to cure.</p>
+            <p class="prod-best-for"><strong>Best for:</strong> Newly finished hardwood, natural stone, tile, and high-traffic jobsites.</p>
+            <div class="prod-icons-row">
+              <span class="app-tag">&check; Vapor Permeable</span>
+              <span class="app-tag">&check; Self-Adhesive</span>
+              <span class="app-tag">&check; Residue-Free</span>
+            </div>
+            <div class="prod-footer">
+              <a href="#breathetect" class="btn btn-outline-orange btn-sm">Learn More</a>
+              <a href="#where-to-buy" class="btn btn-primary btn-sm">Where to Buy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. "Gutster vs. The Traditional Method" Side-by-Side (Checklist Item 12) -->
+  <section class="section section-light" id="gutster-vs-traditional">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Tested On The Jobsite</span>
+        <h2 class="section-title">Gutster vs. The Traditional Method</h2>
+        <p class="section-desc">See why professional contractors retire their old pry bars, sledgehammers, and claw hammers once they try a Gutster.</p>
+      </div>
+
+      <div class="vs-container">
+        <div class="vs-grid">
+          <!-- Traditional Method -->
+          <div class="vs-col vs-col-old">
+            <span class="vs-badge vs-badge-old">Traditional Demolition Method</span>
+            <h3>Old Crowbars &amp; Sledgehammers</h3>
+            <ul class="vs-list vs-list-old">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                <span><strong>Painful Bending:</strong> Demands working on hands and knees for hours, leading to severe lower-back fatigue and knee strain.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                <span><strong>Splintered Wood &amp; Joist Damage:</strong> Flat blades split planks and gouge underlying framing joists, creating costly repairs.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                <span><strong>Tedious Two-Step Cleanup:</strong> Must carry a separate nail puller or hammer to extract left-behind fasteners.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                <span><strong>Slow Square-Footage Clearance:</strong> Requires multiple strikes and manual prying for every single board.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- The Gutster Way -->
+          <div class="vs-col vs-col-gutster">
+            <span class="vs-badge vs-badge-gutster">&starf; The Patented Gutster Way</span>
+            <h3>Patented Gutster Demo Tools</h3>
+            <ul class="vs-list vs-list-gutster">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span><strong>100% Upright Stance:</strong> 60" &amp; 48" handles let contractors stand tall, eliminating occupational back and knee strain.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span><strong>Clean Whole-Board Lifting:</strong> Pierce points and dual-wheel fulcrums lift intact boards cleanly without splintering joists.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span><strong>Integrated Nail Pullers:</strong> Built-in dual claw slots pull nails out on the fly during the lifting stroke.</span>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span><strong>Up to 5x Faster Clearance:</strong> Continuous rolling motion strips thousands of square feet of flooring in hours, not days.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Demo Bar Comparison Chart (Checklist Item 6: Compare 60", 48", 48" Wall, 30" with Live Images) -->
+  <section class="section" id="comparison-bars">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Help People Choose</span>
+        <h2 class="section-title">Gutster Demo Bar Comparison Chart</h2>
+        <p class="section-desc">Compare length, weight, head design, and key advantages across our patented demolition bar line.</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Overall Length</th>
+              <th>Tool Weight</th>
+              <th>Head Design</th>
+              <th>Fulcrum Type</th>
+              <th>Best Application</th>
+              <th>Key Advantage</th>
+              <th>SKU / UPC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="highlight-col">
+                <img src="assets/60_demo_bar_live.png" alt="60-inch Demo Bar" class="table-prod-thumb">
+                <span>60" Flooring Demo Bar</span>
+              </td>
+              <td>60 inches (152 cm)</td>
+              <td>12.5 lbs</td>
+              <td>Wide Chisel Tines</td>
+              <td>Cast Steel Pivot Wheels</td>
+              <td>Hardwood &amp; Subfloor Tear-Out</td>
+              <td>Maximum leverage, 100% upright work</td>
+              <td>GBAR-06R / 896908001054</td>
+            </tr>
+            <tr>
+              <td class="highlight-col">
+                <img src="assets/48_versatile_live.jpg" alt="48-inch Versatile Demo Bar" class="table-prod-thumb">
+                <span>48" Versatile Demo Bar</span>
+              </td>
+              <td>48 inches (122 cm)</td>
+              <td>9.5 lbs</td>
+              <td>Multi-Angle Tines</td>
+              <td>Pivot Wheels Fulcrum</td>
+              <td>General Remodel &amp; Decking</td>
+              <td>Balanced weight and versatile prying</td>
+              <td>GBAR-04R / 896908001047</td>
+            </tr>
+            <tr>
+              <td class="highlight-col">
+                <img src="assets/48_wall_ceiling_live.jpg" alt="48-inch Wall & Ceiling Bar" class="table-prod-thumb">
+                <span>48" Wall &amp; Ceiling Demo Bar</span>
+              </td>
+              <td>48 inches (122 cm)</td>
+              <td>8.2 lbs</td>
+              <td>Reverse Hook Angle</td>
+              <td>Extended Fulcrum Bar</td>
+              <td>Drywall, Lathe &amp; Ceiling Removal</td>
+              <td>Optimized pulling angle overhead</td>
+              <td>GBAR-WC48 / 896908001085</td>
+            </tr>
+            <tr>
+              <td class="highlight-col">
+                <img src="assets/30_tight_space_live.jpg" alt="30-inch Tight Space Demo Bar" class="table-prod-thumb">
+                <span>30" Tight Space Demo Bar</span>
+              </td>
+              <td>30 inches (76 cm)</td>
+              <td>5.5 lbs</td>
+              <td>Compact Dual Claws</td>
+              <td>Solid Pivot Hub</td>
+              <td>Hallways, Closets &amp; Bathrooms</td>
+              <td>High leverage in confined quarters</td>
+              <td>GBAR-30R / 896908001030</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Floor & Surface Protection Comparison (Checklist Item 7: "Which Floor Protection Should I Use?") -->
+  <section class="section section-light" id="surface-protection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Jobsite Surface Protection</span>
+        <h2 class="section-title">Which Floor Protection Should I Use?</h2>
+        <p class="section-desc">Select the right surface film or heavy-duty paper for your jobsite based on breathability, liquid resistance, and traffic level.</p>
+      </div>
+
+      <div class="surface-grid">
+        <!-- 1: BreatheTect -->
+        <div class="surface-card">
+          <img src="assets/breathetect_live.jpg" alt="BreatheTect Film" class="surface-img">
+          <h4>BreatheTect</h4>
+          <span class="surface-tag">Curing Hardwood &amp; Tile</span>
+          <p style="font-size: 14px; color: #4B5563; margin-bottom: 16px;">Vapor-permeable self-adhering film allowing newly stained or finished floors to breathe and cure.</p>
+          <ul class="surface-specs">
+            <li><span class="label">Vapor Breathability:</span> <span class="val" style="color:#10B981;">Very High (Permeable)</span></li>
+            <li><span class="label">Liquid Resistance:</span> <span class="val">Repels Spills &amp; Dust</span></li>
+            <li><span class="label">Reusability:</span> <span class="val">Up to 45 Days</span></li>
+            <li><span class="label">Adhesive Type:</span> <span class="val">Residue-Free Light Tack</span></li>
+          </ul>
+          <a href="#where-to-buy" class="btn btn-outline-orange btn-sm" style="width: 100%;">View BreatheTect Specs</a>
+        </div>
+
+        <!-- 2: Bengal Board -->
+        <div class="surface-card">
+          <img src="assets/bengal_board_live.jpg" alt="Bengal Board" class="surface-img">
+          <h4>Bengal Board</h4>
+          <span class="surface-tag">Heavy Commercial Traffic</span>
+          <p style="font-size: 14px; color: #4B5563; margin-bottom: 16px;">Ultra-thick spill-resistant paperboard engineered to withstand forklifts, heavy equipment, and boots.</p>
+          <ul class="surface-specs">
+            <li><span class="label">Impact Protection:</span> <span class="val" style="color:#10B981;">Maximum Heavy Duty</span></li>
+            <li><span class="label">Liquid Resistance:</span> <span class="val">Liquid Spill Barrier</span></li>
+            <li><span class="label">Reusability:</span> <span class="val">Multiple Projects</span></li>
+            <li><span class="label">Install Method:</span> <span class="val">Tape Seams (Bengal Tape)</span></li>
+          </ul>
+          <a href="#where-to-buy" class="btn btn-outline-orange btn-sm" style="width: 100%;">View Bengal Board Specs</a>
+        </div>
+
+        <!-- 3: VersaTect -->
+        <div class="surface-card">
+          <img src="assets/versatect_live.jpg" alt="VersaTect Film" class="surface-img">
+          <h4>VersaTect</h4>
+          <span class="surface-tag">Multi-Surface Remodeling</span>
+          <p style="font-size: 14px; color: #4B5563; margin-bottom: 16px;">Tough, clean-release self-adhering film for tile, vinyl, laminate, and factory-finished countertops.</p>
+          <ul class="surface-specs">
+            <li><span class="label">Adhesive Grip:</span> <span class="val" style="color:#10B981;">Non-Slip Low Tack</span></li>
+            <li><span class="label">Residue Guarantee:</span> <span class="val">Zero Residue on Removal</span></li>
+            <li><span class="label">Puncture Strength:</span> <span class="val">High Tear &amp; Puncture Resistance</span></li>
+            <li><span class="label">Target Surfaces:</span> <span class="val">Tile, Counters, Laminates</span></li>
+          </ul>
+          <a href="#where-to-buy" class="btn btn-outline-orange btn-sm" style="width: 100%;">View VersaTect Specs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. "See It in Action" Demo Videos (Checklist Items 10 & 11) -->
+  <section class="section section-dark" id="videos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="color: var(--primary);">Real Trade Demolition</span>
+        <h2 class="section-title">See Gutster Tools in Action</h2>
+        <p class="section-desc">Short 15-45 second jobsite clips showing the old wasted motion vs. the effortless Gutster method.</p>
+      </div>
+
+      <div class="video-showcase-grid">
+        <!-- Main Featured Video Player -->
+        <div class="main-video-player">
+          <div class="video-viewport" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+            <img id="main-video-poster" src="assets/video_thumb_hq.jpg" alt="Gutster Demolition Video">
+            <div class="play-btn-circle">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="video-caption-bar">
+            <h4 id="main-video-title">60" Flooring Demo Bar: Hardwood Tear-Out (30 Sec)</h4>
+            <p id="main-video-desc">Watch a flooring specialist clear 400 square feet of stubborn oak hardwood from a standing position in minutes.</p>
+          </div>
+        </div>
+
+        <!-- Video Library Playlist -->
+        <div class="video-playlist">
+          <h4>Gutster Video Library</h4>
+          
+          <div class="playlist-item active" onclick="switchVideo('assets/pp_demo_video.png', '60\" Flooring Demo Bar: Hardwood Tear-Out (30 Sec)', 'Watch a flooring specialist clear 400 square feet of stubborn oak hardwood from a standing position.')">
+            <img src="assets/hp_vid_flooring_demo.png" alt="Flooring Demo" class="playlist-thumb">
+            <div class="playlist-info">
+              <h5>Flooring Demolition</h5>
+              <p>Duration: 0:32 &bull; 60" Demo Bar</p>
+            </div>
+          </div>
+
+          <div class="playlist-item" onclick="switchVideo('assets/hp_vid_deck_removal.png', 'Duckbill Deck Wrecker: 16ft Plank Removal (25 Sec)', 'See 16-foot pressure-treated deck boards lifted effortlessly without joist splitting.')">
+            <img src="assets/hp_vid_deck_removal.png" alt="Deck Demo" class="playlist-thumb">
+            <div class="playlist-info">
+              <h5>Deck Demolition</h5>
+              <p>Duration: 0:25 &bull; Duckbill</p>
+            </div>
+          </div>
+
+          <div class="playlist-item" onclick="switchVideo('assets/hp_vid_staple_removal.png', 'T-Rex Ripper: Clearing Subfloor Staples (20 Sec)', 'T-Rex serrated jaws pull embedded carpet staples and framing nails cleanly.')">
+            <img src="assets/hp_vid_staple_removal.png" alt="Staple Demo" class="playlist-thumb">
+            <div class="playlist-info">
+              <h5>Staple &amp; Nail Removal</h5>
+              <p>Duration: 0:20 &bull; T-Rex Ripper</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Proof of Scale & Credibility Bar (Checklist Item 17) -->
+  <section class="proof-banner">
+    <div class="container">
+      <div class="proof-grid">
+        <div>
+          <div class="proof-stat">2015</div>
+          <div class="proof-label">Serving the Trades</div>
+          <div class="proof-desc">Over a decade of trusted jobsite innovation.</div>
+        </div>
+        <div>
+          <div class="proof-stat">8</div>
+          <div class="proof-label">US Patents Granted</div>
+          <div class="proof-desc">Proprietary fulcrum angles and wheel designs.</div>
+        </div>
+        <div>
+          <div class="proof-stat">1,000+</div>
+          <div class="proof-label">Retail Locations</div>
+          <div class="proof-desc">Stocked in hardware stores &amp; lumberyards.</div>
+        </div>
+        <div>
+          <div class="proof-stat">50</div>
+          <div class="proof-label">US States</div>
+          <div class="proof-desc">Commercial contractor accounts across the USA.</div>
+        </div>
+      </div>
+
+      <!-- Real Contractor Testimonials -->
+      <div class="testimonial-grid">
+        <div class="testi-card">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"The 60-inch bar paid for itself on our very first job. We tore out 1,200 sq ft of glued hardwood in half the estimated time. My crew wasn't broken by the end of the day."</p>
+          <div class="testi-author">Dave Miller</div>
+          <div class="testi-role">Owner, Miller Hardwood Flooring (Ohio)</div>
+          <span class="testi-tool-tag">Tool: 60" Flooring Demo Bar</span>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"The Duckbill Deck Wrecker is indispensable for deck rebuilds. It straddles the joists so cleanly that we never gouge a single beam, saving us hours of lumber replacement."</p>
+          <div class="testi-author">Marcus Vance</div>
+          <div class="testi-role">Lead Carpenter, Vance Custom Decks (Colorado)</div>
+          <span class="testi-tool-tag">Tool: Duckbill Deck Wrecker</span>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">"BreatheTect is the only product we trust over freshly stained white oak. It lets the polyurethane breathe out without moisture entrapment or clouding the finish."</p>
+          <div class="testi-author">Brian Rossi</div>
+          <div class="testi-role">Project Manager, Apex Restoration Services (New Jersey)</div>
+          <span class="testi-tool-tag">Tool: BreatheTect Film</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Dedicated Dealer & Retailer Section (Checklist Items 14 & 15) -->
+  <section class="dealer-section" id="dealers">
+    <div class="container">
+      <div class="dealer-box">
+        <span class="section-tag">Wholesale &amp; Retail Opportunities</span>
+        <h2>Partner with Gutster Tools</h2>
+        <p>Join over 1,000 independent lumberyards, hardware dealers, and tool distributors offering patented, high-margin demolition solutions to professional contractors.</p>
+        <div class="dealer-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Become a Dealer &rsaquo;</a>
+          <a href="Gutster_Product_Detail_Page_Layout.png" target="_blank" class="btn btn-outline-white btn-lg">Download Sell Sheets (PDF)</a>
+          <a href="#where-to-buy" class="btn btn-outline-white btn-lg">Find Existing Retailers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. "Where Can I Buy This?" (Checklist Item 16: Equal Weight Dealer / Online / Contact) -->
+  <section class="section section-light" id="where-to-buy">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Convenient Purchasing Options</span>
+        <h2 class="section-title">Where Can I Buy Gutster Tools?</h2>
+        <p class="section-desc">Gutster Tools are available nationwide through retail partners, authorized online storefronts, and direct wholesale accounts.</p>
+      </div>
+
+      <div class="buy-options-grid">
+        <!-- Option 1: Find a Local Dealer -->
+        <div class="buy-card">
+          <div class="buy-icon">&#128205;</div>
+          <h3>Find a Local Dealer</h3>
+          <p>Find Gutster tools in stock at local lumberyards and hardware retailers near your jobsite.</p>
+          <div style="margin-bottom: 20px;">
+            <input type="text" placeholder="Enter ZIP code..." style="padding: 10px 14px; border: 1px solid #CCC; border-radius: 4px; width: 100%; font-size: 14px; margin-bottom: 10px;">
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Searching 1,000+ retailer stores in your area...')">Search Retailers &rsaquo;</button>
+          </div>
+          <span style="font-size: 12px; color: var(--text-muted);">Stocked in 1,000+ US hardware stores</span>
+        </div>
+
+        <!-- Option 2: Buy Online -->
+        <div class="buy-card">
+          <div class="buy-icon">&#128722;</div>
+          <h3>Buy Online Direct</h3>
+          <p>Order official Gutster tools online via The Tool Aisle with fast nationwide jobsite delivery.</p>
+          <a href="https://thetoolaisle.com" target="_blank" class="btn btn-outline-orange" style="width: 100%; margin-top: 38px;">Visit The Tool Aisle &rarr;</a>
+          <div style="margin-top: 20px; font-size: 12px; color: var(--text-muted);">Official Online Retail Partner</div>
+        </div>
+
+        <!-- Option 3: Wholesale / Contractor Accounts -->
+        <div class="buy-card" id="contact">
+          <div class="buy-icon">&#128188;</div>
+          <h3>Contact Gutster Sales</h3>
+          <p>Commercial contractors, volume orders, and dealer distribution inquiries.</p>
+          <a href="mailto:info@gutstertools.com" class="btn btn-dark" style="width: 100%; margin-top: 38px;">Email Wholesale Team &rarr;</a>
+          <div style="margin-top: 20px; font-size: 12px; color: var(--text-muted);">Phone: 1-800-GUTSTER (Mon-Fri)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Category FAQs (Checklist Item 20: Site-Wide Copy Audit & Category FAQs) -->
+  <section class="section" id="faqs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Frequently Asked Questions</span>
+        <h2 class="section-title">Contractor &amp; Dealer Questions</h2>
+        <p class="section-desc">Quick answers about our patented demolition mechanisms, warranties, and product applications.</p>
+      </div>
+
+      <div class="faq-wrapper">
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>How do the patented fulcrum wheels work during flooring removal?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            The solid cast-steel wheels act as a rolling pivot point. Once the sharpened tines pierce beneath hardwood or subflooring, pressing down on the 60" handle rolls the tool forward on the wheels. This turns forward motion into massive upward prying force without having to lift the entire bar manually or bend your back.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Will the Duckbill Deck Wrecker damage my existing deck joists?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            No! The Duckbill features a dual-straddle claw that sits securely on both sides of a standard 2x joist. Unlike conventional flat pry bars that bear down directly onto the joist edge and gouge the wood, the Duckbill distributes leverage evenly along the underside of the plank for clean, whole-board removal.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>How does BreatheTect differ from standard poly film?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Standard plastic films trap moisture underneath, causing discoloration, cloudiness, and mold on curing polyurethane hardwood and newly laid tile. BreatheTect is engineered with microporous vapor membranes that allow curing gases and moisture to escape while remaining completely liquid-resistant against paint and jobsite spills.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What warranty coverage does Gutster offer on demo bars?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Gutster Demo Bars are forged from commercial-grade heat-treated alloy steel and backed by a comprehensive limited warranty against manufacturing and structural defects under demanding jobsite use.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer with Original Logo -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <!-- Col 1: Brand, Toll-Free, Email & Social Media -->
+      <div class="footer-brand">
+        <a href="index.html" aria-label="Gutster Tools Home">
+          <img src="assets/gutster_logo_white.png" alt="Gutster Tools" class="footer-logo">
+        </a>
+        <p>Patented professional-grade tools engineered to save labor, eliminate back strain, and accelerate jobsite tear-outs since 2015.</p>
+        
+        <div class="footer-contact-block">
+          <div class="footer-contact-row">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <a href="tel:18004887837" title="Call Toll Free">1-800-488-7837</a>
+          </div>
+          <div class="footer-contact-row">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <a href="mailto:info@gutstertools.com" title="Email Sales & Support">info@gutstertools.com</a>
+          </div>
+        </div>
+
+        <!-- Follow Us: Social Media Icons from gutstertools.com/categories/ -->
+        <div class="footer-social-wrapper">
+          <div class="footer-social-title">Follow Us</div>
+          <div class="footer-social-links">
+            <a href="https://www.instagram.com/gutster.tools" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Follow Gutster on Instagram" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/Gutstertool" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Follow Gutster on Facebook" title="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/gutster-tools/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Connect with Gutster on LinkedIn" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/@GutsterTools" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Watch Gutster on YouTube" title="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Main Office & Warehouse Locations (from gutstertools.com/categories/) -->
+      <div class="footer-col">
+        <h4>Main Office</h4>
+        <div class="footer-address-box">
+          <p>67B Mountain Boulevard Extension,<br>Warren, NJ 07059</p>
+        </div>
+
+        <div class="footer-warehouses-box">
+          <h4>Warehouse Locations</h4>
+          <ul class="warehouse-pills">
+            <li><span class="wh-city">Dover, NJ</span> <span class="wh-region">(New York)</span></li>
+            <li><span class="wh-city">London, Ontario</span> <span class="wh-region">(Toronto)</span></li>
+            <li><span class="wh-city">Atlanta, Georgia</span> <span class="wh-region">(Atlanta)</span></li>
+            <li><span class="wh-city">Grand Prairie, Texas</span> <span class="wh-region">(Dallas)</span></li>
+            <li><span class="wh-city">Chatsworth, California</span> <span class="wh-region">(Los Angeles)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Col 3: Useful Links (from gutstertools.com/categories/) -->
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul class="footer-links">
+          <li><a href="https://gutstertools.com/about-us/" target="_blank" rel="noopener">About Us</a></li>
+          <li><a href="https://gutstertools.com/become-a-construction-tools-dealer-gutster-tools/" target="_blank" rel="noopener">Become a Dealer</a></li>
+          <li><a href="https://gutstertools.com/contact-gutster-tools-where-to-buy-construction-tools/" target="_blank" rel="noopener">Find a Retailer</a></li>
+          <li><a href="https://gutstertools.com/blogs/" target="_blank" rel="noopener">Blogs</a></li>
+          <li><a href="https://gutstertools.com/our-policies/" target="_blank" rel="noopener">Our Policies</a></li>
+          <li><a href="https://gutstertools.com/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a></li>
+          <li><a href="https://gutstertools.com/contact-gutster-tools-where-to-buy-construction-tools/" target="_blank" rel="noopener">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Products & Direct Link -->
+      <div class="footer-col">
+        <h4>Products &amp; Lines</h4>
+        <ul class="footer-links">
+          <li><a href="Gutster_Product_Detail_Page_Layout.png" target="_blank">60″ Flooring Demo Bar</a></li>
+          <li><a href="#comparison-bars">48″ Versatile Demo Bar</a></li>
+          <li><a href="#comparison-bars">48″ Wall &amp; Ceiling Bar</a></li>
+          <li><a href="#comparison-bars">30″ Tight Space Bar</a></li>
+          <li><a href="#featured-products">Duckbill Deck Wrecker</a></li>
+          <li><a href="#featured-products">Ripper 18″ Indexing Bar</a></li>
+          <li><a href="#surface-protection">BreatheTect Vapor Film</a></li>
+        </ul>
+        <a href="https://gutstertools.com/contact-gutster-tools-where-to-buy-construction-tools/" target="_blank" rel="noopener" class="btn-footer-cta">Contact Gutster &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Strip -->
+    <div class="footer-bottom-bar">
+      <div class="container">
+        <div>2026 <a href="https://gutstertools.com/" target="_blank" rel="noopener">Gutster Tools</a> - All Rights Reserved</div>
+        <div style="font-size: 12px; margin-top: 4px; opacity: 0.95;">
+          Scanned by <a href="https://cmsrescueteam.com/" target="_blank" rel="noopener">CMS Rescue Team</a>, a Venture of <a href="https://www.snssystem.com/" target="_blank" rel="noopener">SNS System Inc.</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="videoModal" onclick="closeVideoModal(event)">
+    <div class="video-modal-content">
+      <button class="modal-close" onclick="closeVideoModal()">&times;</button>
+      <div class="modal-iframe-box">
+        <iframe id="modalIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript with Live Product Data -->
+  <script>
+    // Tool Finder Logic (Checklist Item 9)
+    const finderData = {
+      'flooring': {
+        title: '60" Gutster Flooring Demo Bar',
+        badge: 'Top Flooring Recommendation',
+        img: 'assets/60_demo_bar_live.png',
+        desc: 'Features a 60-inch steel handle and patented pivot wheels. Stand upright while prying up glued hardwood, tile, and subfloors with maximum mechanical advantage.'
+      },
+      'deck': {
+        title: 'Duckbill Deck Wrecker',
+        badge: 'Top Deck Recommendation',
+        img: 'assets/duckbill_live.jpg',
+        desc: 'Straddles standard 2x joists to lift boards whole in seconds without gouging underlying joists or splitting cedar/composite planks.'
+      },
+      'staples': {
+        title: '15" T-Rex Ripper Extractor',
+        badge: 'Top Nail & Staple Tool',
+        img: 'assets/trex_15_live.jpg',
+        desc: 'Serrated dual-fulcrum jaws dig out countersunk ring-shank nails and stubborn carpet staples without damaging the subfloor.'
+      },
+      'wall': {
+        title: '48" Wall & Ceiling Demo Bar',
+        badge: 'Top Wall Demolition Tool',
+        img: 'assets/48_wall_ceiling_live.jpg',
+        desc: 'Specialized head angle lets you reach high onto wallboard, lathe and plaster, and ceilings from the floor with clean downward pulling leverage.'
+      },
+      'protect': {
+        title: 'BreatheTect Vapor-Permeable Film',
+        badge: 'Top Surface Protection',
+        img: 'assets/breathetect_live.jpg',
+        desc: 'Self-adhering breathable protection that prevents scratches and spills while allowing freshly stained or finished floors to cure properly.'
+      }
+    };
+
+    let selectedProject = 'flooring';
+
+    function selectStep1(btn, val) {
+      document.querySelectorAll('#step1-pills .pill-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedProject = val;
+      updateFinder();
+    }
+
+    function selectStep2(btn, val) {
+      document.querySelectorAll('#step2-pills .pill-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateFinder();
+    }
+
+    function updateFinder() {
+      const data = finderData[selectedProject] || finderData['flooring'];
+      document.getElementById('result-title').innerText = data.title;
+      document.getElementById('result-badge').innerText = data.badge;
+      document.getElementById('result-img').src = data.img;
+      document.getElementById('result-desc').innerText = data.desc;
+    }
+
+    // FAQ Accordion (Checklist Item 20)
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Video Library Switcher (Checklist Items 10 & 11)
+    function switchVideo(poster, title, desc) {
+      document.getElementById('main-video-poster').src = poster;
+      document.getElementById('main-video-title').innerText = title;
+      document.getElementById('main-video-desc').innerText = desc;
+      
+      document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    function openVideoModal(url) {
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('modalIframe');
+      iframe.src = url;
+      modal.classList.add('active');
+    }
+
+    function closeVideoModal(e) {
+      if (!e || e.target.id === 'videoModal' || e.target.classList.contains('modal-close')) {
+        const modal = document.getElementById('videoModal');
+        const iframe = document.getElementById('modalIframe');
+        iframe.src = '';
+        modal.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
